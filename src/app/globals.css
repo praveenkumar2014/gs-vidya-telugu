@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #0a0b10;
+  --bg-surface: rgba(255, 255, 255, 0.035);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --gs-gold: #f59e0b;
+  --gs-amber: #fbbf24;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: #f4f4f6;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+.gs-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+  transition: border-color 220ms ease-out, transform 220ms ease-out, background-color 220ms ease-out;
+}
+
+.gs-card-hover:hover {
+  border-color: rgba(245, 158, 11, 0.42);
+  transform: translateY(-2px);
+}
+
+.gs-btn-primary {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 55%, #f97316 100%);
+  color: #090a0f;
+  font-weight: 600;
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.gs-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -6px rgba(245, 158, 11, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-card,
+  .gs-btn-primary {
+    transition: none;
+  }
+  .gs-card-hover:hover,
+  .gs-btn-primary:hover {
+    transform: none;
+  }
+}
